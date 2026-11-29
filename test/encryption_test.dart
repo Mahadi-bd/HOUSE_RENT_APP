@@ -3,7 +3,7 @@
 // these tests FAIL on purpose: the app must never run on plain SQLite.
 import 'dart:io';
 
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rent_solution/core/security/local_secrets.dart';
 import 'package:rent_solution/core/storage/key_value_store.dart';
