@@ -16,7 +16,6 @@ import 'package:rent_solution/features/payments/presentation/add_charge_screen.d
 import 'package:rent_solution/features/payments/presentation/payments_tab.dart';
 import 'package:rent_solution/features/payments/presentation/record_payment_screen.dart';
 import 'package:rent_solution/features/properties/presentation/properties_screen.dart';
-import 'package:rent_solution/features/about/about_screen.dart';
 import 'package:rent_solution/features/archive/presentation/archive_screen.dart';
 import 'package:rent_solution/features/archive/presentation/legal_screen.dart';
 import 'package:rent_solution/features/expenses/presentation/add_expense_screen.dart';
@@ -152,7 +151,6 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          GoRoute(path: RouteNames.about, builder: (context, state) => const AboutScreen()),
           GoRoute(
             path: RouteNames.archive,
             builder: (context, state) => const ArchiveScreen(),
