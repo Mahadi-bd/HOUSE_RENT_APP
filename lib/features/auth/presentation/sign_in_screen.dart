@@ -5,7 +5,6 @@ import 'package:rent_solution/core/utils/async_value_x.dart';
 import 'package:rent_solution/features/auth/data/auth_repository.dart';
 import 'package:rent_solution/features/security/email_link_inbox.dart';
 import 'package:rent_solution/shared/widgets/brand_footer.dart';
-import 'package:rent_solution/shared/widgets/brand_footer.dart';
 import 'package:rent_solution/shared/widgets/brand_header.dart';
 import 'package:rent_solution/shared/widgets/language_dropdown.dart';
 
@@ -114,7 +113,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               const SizedBox(height: 24),
               const Center(child: CircularProgressIndicator()),
             ],
-            const BrandFooter(),
             const BrandFooter(),
             if (state.hasError) ...[
               const SizedBox(height: 24),

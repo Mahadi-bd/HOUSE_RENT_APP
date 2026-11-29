@@ -11,7 +11,6 @@ import 'package:rent_solution/data/repositories/repository_providers.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
 import 'package:rent_solution/features/tenants/presentation/tenant_home_screen.dart';
 import 'package:rent_solution/shared/widgets/brand_footer.dart';
-import 'package:rent_solution/shared/widgets/brand_footer.dart';
 import 'package:rent_solution/shared/widgets/brand_header.dart';
 import 'package:rent_solution/shared/widgets/empty_state.dart';
 

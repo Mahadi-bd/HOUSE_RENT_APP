@@ -9,7 +9,6 @@ import 'package:rent_solution/core/utils/async_value_x.dart';
 import 'package:rent_solution/features/auth/data/auth_repository.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
 import 'package:rent_solution/shared/widgets/brand_footer.dart';
-import 'package:rent_solution/shared/widgets/brand_footer.dart';
 import 'package:rent_solution/shared/widgets/language_dropdown.dart';
 
 /// Settings: language, who you are, sign out. More sections arrive in later phases.
@@ -56,7 +55,6 @@ class SettingsScreen extends ConsumerWidget {
           icon: const Icon(Icons.info_outline),
           label: Text(t.aboutTitle),
         ),
-        const BrandFooter(),
       ],
     );
   }

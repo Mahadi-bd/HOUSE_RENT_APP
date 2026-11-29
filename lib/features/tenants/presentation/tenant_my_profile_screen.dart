@@ -10,9 +10,6 @@ import 'package:rent_solution/features/auth/data/auth_repository.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
 import 'package:rent_solution/features/tenants/application/tenant_providers.dart';
 import 'package:rent_solution/shared/widgets/brand_footer.dart';
-import 'package:go_router/go_router.dart';
-import 'package:rent_solution/core/routing/route_names.dart';
-import 'package:rent_solution/shared/widgets/brand_footer.dart';
 import 'package:rent_solution/shared/widgets/language_dropdown.dart';
 
 /// The profile of a tenant member: their own details, language and sign out (not Settings).
@@ -83,7 +80,6 @@ class TenantMyProfileScreen extends ConsumerWidget {
           icon: const Icon(Icons.info_outline),
           label: Text(t.aboutTitle),
         ),
-        const BrandFooter(),
       ],
     );
   }

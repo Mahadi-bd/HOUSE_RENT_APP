@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rent_solution/data/local/database.dart';
 import 'package:rent_solution/data/repositories/documents_repository.dart';
-import 'package:rent_solution/data/repositories/documents_repository.dart';
 import 'package:rent_solution/data/repositories/properties_repository.dart';
 import 'package:rent_solution/data/repositories/repository_providers.dart';
 import 'package:rent_solution/domain/money/ledger.dart';
@@ -134,25 +133,6 @@ final tenantDocumentsProvider = FutureProvider.family<List<TenantDocument>, Stri
   ref.watch(dataRevisionProvider);
   final repo = await ref.watch(documentsRepositoryProvider.future);
   return repo.list(tenantId);
-});
-
-/// People in a tenant's home (basic data).
-final householdProvider = FutureProvider.autoDispose.family<List<HouseholdMember>, String>((ref, tenantId) async {
-  ref.watch(dataRevisionProvider);
-  return (await ref.watch(householdRepositoryProvider.future)).listBasic(tenantId);
-});
-
-/// A tenant's private details (only fetched when the member may see them).
-final tenantVaultProvider = FutureProvider.autoDispose.family<TenantVault?, String>((ref, tenantId) async {
-  ref.watch(dataRevisionProvider);
-  return (await ref.watch(tenantVaultRepositoryProvider.future)).get(tenantId);
-});
-
-/// Documents of a tenant this member may see.
-final tenantDocumentsProvider =
-    FutureProvider.autoDispose.family<List<TenantDocument>, String>((ref, tenantId) async {
-  ref.watch(dataRevisionProvider);
-  return (await ref.watch(documentsRepositoryProvider.future)).list(tenantId);
 });
 
 /// Archive entries waiting for restore or purge.
