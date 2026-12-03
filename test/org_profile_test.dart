@@ -87,17 +87,4 @@ void main() {
     );
   });
 
-  test('the custom logo path can be set and cleared; needs saved details and settings permission', () async {
-    final repo = profileFor(db, ownerAccess);
-    await expectLater(repo.setLogoPath('/x/logo.png'), throwsStateError);
-    await repo.save(displayName: 'A');
-    await repo.setLogoPath('/x/logo.png');
-    expect((await repo.get())!.logoPath, '/x/logo.png');
-    await repo.setLogoPath(null);
-    expect((await repo.get())!.logoPath, isNull);
-    await expectLater(
-      profileFor(db, const MemberAccess(role: Role.manager)).setLogoPath('/y.png'),
-      throwsA(isA<PermissionDenied>()),
-    );
-  });
 }

@@ -35,7 +35,8 @@ void main() {
 
     test('Bengali month name and digits', () {
       final f = AppFormatters('bn');
-      expect(f.date(DateTime(2026, 11, 10)), allOf(contains('নভেম্বর'), contains('২০২৬')));
+      // The short date uses the short month name; the month label uses the full name.
+      expect(f.date(DateTime(2026, 11, 10)), allOf(contains('নভে'), contains('২০২৬'), contains('১০')));
       expect(f.monthLabel('2026-11'), contains('নভেম্বর'));
     });
   });

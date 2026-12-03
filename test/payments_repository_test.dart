@@ -115,11 +115,15 @@ void main() {
         throwsArgumentError,
       );
       await repo.record(tenantId: tenantId, amount: 1000, method: PaymentMethod.bkash, trxId: 'AB12CD');
+      // The same provider cannot reuse the ID (any letter case)...
       await expectLater(
-        repo.record(tenantId: tenantId, amount: 1000, method: PaymentMethod.nagad, trxId: 'AB12CD'),
+        repo.record(tenantId: tenantId, amount: 1000, method: PaymentMethod.bkash, trxId: 'ab12cd'),
         throwsStateError,
       );
       expect(await db.select(db.payments).get(), hasLength(1));
+      // ...but another provider has its own ID space.
+      await repo.record(tenantId: tenantId, amount: 1000, method: PaymentMethod.nagad, trxId: 'AB12CD');
+      expect(await db.select(db.payments).get(), hasLength(2));
     });
 
     test('an unknown tenant is refused', () async {
