@@ -161,7 +161,9 @@ class DocumentsRepository {
     if (doc == null) {
       throw StateError('Document not found.');
     }
-    final tenant = await _tenant(doc.entityId);
+    // Legal notices and NOCs stay readable (by Owner/Admin) after the tenant moved out.
+    final isLegal = doc.type == DocumentType.legalNotice || doc.type == DocumentType.noc;
+    final tenant = await _tenant(doc.entityId, allowMovedOut: isLegal);
     if (doc.type == DocumentType.photo) {
       _guard.requireOwnOrInProperty(
         tenantId: tenant.id,
