@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rent_solution/core/localization/friendly_error.dart';
 import 'package:rent_solution/core/localization/generated/app_localizations.dart';
 import 'package:rent_solution/core/utils/async_value_x.dart';
 import 'package:rent_solution/features/auth/data/auth_repository.dart';
@@ -117,7 +118,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             if (state.hasError) ...[
               const SizedBox(height: 24),
               Text(
-                t.errorSignIn,
+                signInError(t, state.error!),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ],

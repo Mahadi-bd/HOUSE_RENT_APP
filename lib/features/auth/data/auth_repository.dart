@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:rent_solution/core/constants/app_constants.dart';
@@ -40,8 +41,16 @@ class AuthRepository {
   /// The signed-in user right now, if any.
   User? get currentUser => _auth.currentUser;
 
+  /// A build made without the real Firebase file cannot sign anyone in.
+  void _requireRealFirebase() {
+    if (Firebase.app().options.projectId.startsWith('placeholder')) {
+      throw const AuthFailure('firebase_not_configured');
+    }
+  }
+
   /// Signs in with a Google account.
   Future<void> signInWithGoogle() async {
+    _requireRealFirebase();
     if (!_googleReady) {
       await _google.initialize();
       _googleReady = true;
@@ -56,6 +65,7 @@ class AuthRepository {
 
   /// Emails a sign-in link. This replaces numeric email codes (they need a paid backend).
   Future<void> sendEmailLink(String email) async {
+    _requireRealFirebase();
     await _store.write(_pendingEmailKey, email.trim());
     await _auth.sendSignInLinkToEmail(
       email: email,
