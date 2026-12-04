@@ -36,6 +36,10 @@ class SyncOps extends Table {
   // Packed hybrid logical clock (see Hlc.pack).
   TextColumn get hlc => text()();
   TextColumn get channel => textEnum<SyncChannel>()();
+  // Key scope of the record: org, property, tenant or vault (matches the relay rules).
+  TextColumn get scopeType => text()();
+  TextColumn get scopeId => text()();
+  TextColumn get propertyId => text().nullable()();
   TextColumn get direction => textEnum<SyncDirection>()();
   IntColumn get keyVersion => integer()();
   TextColumn get nonce => text()();

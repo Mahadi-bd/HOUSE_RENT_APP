@@ -107,12 +107,22 @@ class KeyRing {
   /// The key of [scope] at [epoch], or null if this holder never received it.
   List<int>? keyFor(int epoch, String scope) => _keys[epoch]?[scope];
 
+  /// Every scope this ring holds a key for, in any epoch.
+  Set<String> get allScopes => {for (final scopes in _keys.values) ...scopes.keys};
+
   /// Scopes this ring holds at [epoch].
   Set<String> scopesAt(int epoch) => _keys[epoch]?.keys.toSet() ?? {};
 
   /// Adds a key.
   void put(int epoch, String scope, List<int> key) =>
       (_keys[epoch] ??= {})[scope] = List<int>.unmodifiable(key);
+
+  /// Adds every key of [other] (a newly received grant) to this ring.
+  void merge(KeyRing other) {
+    other._keys.forEach((epoch, scopes) {
+      scopes.forEach((scope, key) => put(epoch, scope, key));
+    });
+  }
 
   /// A copy that keeps only the scopes in [allowed] (every epoch).
   KeyRing restrictedTo(Set<String> allowed) {
