@@ -478,5 +478,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorFirebaseNotReady": "এই পরীক্ষামূলক অ্যাপ এখনও Firebase-এর সঙ্গে যুক্ত নয়। ডেভেলপারকে Firebase ফাইল যোগ করে অ্যাপ আবার বানাতে হবে।",
+  "errorSignInNotEnabled": "Firebase-এ ইমেইল সাইন-ইন বন্ধ আছে। Firebase কনসোলে \"Email link\" সাইন-ইন চালু করুন।",
+  "errorSignInDomain": "সাইন-ইন লিংকের ঠিকানা অনুমোদিত নয়। Firebase-এর \"Authorized domains\" দেখুন।",
+  "errorInvalidEmail": "ইমেইল ঠিকানাটা ঠিক মনে হচ্ছে না।",
+  "errorTooManyTries": "অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
 }

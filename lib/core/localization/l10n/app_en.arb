@@ -478,5 +478,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorFirebaseNotReady": "This test build is not connected to Firebase yet. The developer must add the Firebase file and build the app again.",
+  "errorSignInNotEnabled": "Email sign-in is switched off in Firebase. Switch on \"Email link\" sign-in in the Firebase console.",
+  "errorSignInDomain": "The sign-in link address is not allowed. Check \"Authorized domains\" in Firebase.",
+  "errorInvalidEmail": "That email address does not look right.",
+  "errorTooManyTries": "Too many tries. Wait a few minutes and try again."
 }

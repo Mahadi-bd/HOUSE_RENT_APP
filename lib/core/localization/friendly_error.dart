@@ -86,3 +86,28 @@ extension EnumLabels on AppLocalizations {
     }
   }
 }
+
+/// The message for a failed sign-in, specific enough to tell what to fix.
+String signInError(AppLocalizations t, Object error) {
+  final text = error.toString();
+  if (text.contains('firebase_not_configured') ||
+      text.contains('api-key-not-valid') ||
+      text.contains('invalid-api-key') ||
+      text.contains('app-not-authorized') ||
+      text.contains('invalid-app-credential')) {
+    return t.errorFirebaseNotReady;
+  }
+  if (text.contains('operation-not-allowed')) {
+    return t.errorSignInNotEnabled;
+  }
+  if (text.contains('unauthorized-continue-uri') || text.contains('invalid-continue-uri')) {
+    return t.errorSignInDomain;
+  }
+  if (text.contains('invalid-email')) {
+    return t.errorInvalidEmail;
+  }
+  if (text.contains('too-many-requests')) {
+    return t.errorTooManyTries;
+  }
+  return t.errorSignIn;
+}

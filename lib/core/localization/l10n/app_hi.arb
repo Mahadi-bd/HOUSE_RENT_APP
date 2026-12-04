@@ -478,5 +478,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorFirebaseNotReady": "यह टेस्ट बिल्ड अभी Firebase से जुड़ा नहीं है। डेवलपर को Firebase फ़ाइल जोड़कर ऐप फिर से बनाना होगा।",
+  "errorSignInNotEnabled": "Firebase में ईमेल साइन-इन बंद है। Firebase कंसोल में \"Email link\" साइन-इन चालू करें।",
+  "errorSignInDomain": "साइन-इन लिंक का पता अनुमत नहीं है। Firebase में \"Authorized domains\" जाँचें।",
+  "errorInvalidEmail": "ईमेल पता सही नहीं लग रहा।",
+  "errorTooManyTries": "बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।"
 }
