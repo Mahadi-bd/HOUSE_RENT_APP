@@ -1,0 +1,32 @@
+# Phase 3 report, step 3.0: the sync engine
+
+Source code and tests only. Not compiled or run here: the GitHub run is the first real check (send me the log).
+
+## What it does
+Changes made on one phone travel to the others through the relay (Firestore, free plan), end-to-end encrypted.
+1. **Outbox.** Every record that is `pending` is turned into one operation: the whole row, encrypted with the key of its scope
+   (org, property, tenant or vault), stored in the local `sync_ops` table, then sent. No change in the repositories was needed.
+2. **Pull.** For every scope this member holds a key for, new operations are fetched (a cursor per scope, a few seconds of overlap).
+   Known operations (including your own coming back) are ignored.
+3. **Apply.** Each incoming operation is opened with the scope key and checked: same organization, same record, same clock, the scope the
+   record itself names, the sender's role (table-level), and the clock not far in the future. The **newest clock wins**; older copies are skipped.
+   Cancelled records (soft delete) travel like any other change. Operations that cannot be opened yet (no key) wait and are retried.
+4. **Offline.** If the relay is unreachable nothing is lost; the next round delivers.
+
+## Tests (test/sync_engine_test.dart, 12 cases, simulated phones with one shared relay)
+Records reach another phone; syncing twice changes nothing; the relay holds no readable names or numbers; newest clock wins; cancelled payment
+travels; scoped manager and tenant get only their scope; vault only with the vault key; a removed member cannot read data created after the key
+rotation; a changed ciphertext is refused; a caretaker can send payments but not tenant changes; wrong-scope and far-future-clock records are refused;
+offline then online; a member without a key keeps that record local.
+
+## Known limits (honest)
+- **Not wired to the app yet.** Still to do (step 3.1): the member's key pair and published public key, handing out and fetching key bundles
+  (`grants`), the member directory (so phones can check each other's roles), the Sync button and status, invitations. Until then the engine
+  runs only in tests.
+- **Erasures and the 2-year purge are not synced.** They delete rows for good; other phones keep their copy. Needs an "erase" operation (step 3.2).
+- Sender check is by table, not by field: it cannot tell a first save from a later edit of a payment.
+- Two phones that record the same receipt number or the same TrxID offline: the second one is refused on arrival ("conflicts with local data").
+- Documents travel as records only; the encrypted files stay on the phone that made them (no file storage on the free plan).
+- Foreign keys are switched off while applying (a tenant phone never receives the property row). The sending phone already enforced them.
+- One query per scope per round: with many tenants this will be optimized (grouping scopes) after a real-phone test.
+- Firestore needs the composite index in `firebase/firestore.indexes.json` (deploy it, or click the link Firestore prints once).
