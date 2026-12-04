@@ -239,6 +239,45 @@ service cloud.firestore {
         allow delete: if isAdmin(orgId);
       }
 
+      // Each member publishes their own PUBLIC key so an admin can wrap scope keys for them.
+      match /pubkeys/{uid} {
+        allow get: if signedIn() && (uid == request.auth.uid || isAdmin(orgId));
+        allow list: if isAdmin(orgId);
+        allow create, update: if isActiveMember(orgId)
+          && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['publicKey', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['publicKey', 'updatedAt'])
+          && request.resource.data.publicKey is string
+          && request.resource.data.publicKey.size() >= 40
+          && request.resource.data.publicKey.size() <= 100
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
+      }
+
+      // The roster every active member can read, so phones can check who may write what.
+      // An entry must mirror the member document written in the SAME commit. The first entry of a
+      // person may be written by that person (when joining); later changes only by an admin.
+      match /directory/{uid} {
+        allow get, list: if isActiveMember(orgId);
+        allow create, update: if signedIn()
+          && request.resource.data.keys().hasOnly(
+               ['role', 'status', 'vaultAccess', 'propertyScope', 'linkedTenantId', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['role', 'status', 'vaultAccess', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
+          && existsAfter(memberPath(orgId, uid))
+          && getAfter(memberPath(orgId, uid)).data.role == request.resource.data.role
+          && getAfter(memberPath(orgId, uid)).data.status == request.resource.data.status
+          && getAfter(memberPath(orgId, uid)).data.vaultAccess == request.resource.data.vaultAccess
+          && getAfter(memberPath(orgId, uid)).data.get('propertyScope', [])
+               == request.resource.data.get('propertyScope', [])
+          && getAfter(memberPath(orgId, uid)).data.get('linkedTenantId', '')
+               == request.resource.data.get('linkedTenantId', '')
+          && (isAdmin(orgId)
+              || (uid == request.auth.uid
+                  && !exists(/databases/$(database)/documents/orgs/$(orgId)/directory/$(uid))));
+        allow delete: if false;
+      }
+
       // Encrypted operation records: immutable. Old ones are removed by a TTL policy on expireAt.
       // Clients must query with where('scopeType', '==', ...) and, for property or tenant scope,
       // where('scopeId', '==', ...).

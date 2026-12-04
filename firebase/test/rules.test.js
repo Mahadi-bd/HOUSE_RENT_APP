@@ -522,3 +522,94 @@ describe('Organization creation', () => {
     await assertFails(setDoc(memberRef(as('stranger'), 'stranger'), ownerMember));
   });
 });
+
+describe('Public keys and the member directory', () => {
+  const pub = (over = {}) => ({ publicKey: 'A'.repeat(44), updatedAt: serverTimestamp(), ...over });
+  const dirRef = (db, uid) => doc(db, `orgs/${ORG}/directory/${uid}`);
+  const pubRef = (db, uid) => doc(db, `orgs/${ORG}/pubkeys/${uid}`);
+  const mirror = (role, extra = {}) => ({ role, status: 'active', vaultAccess: false, updatedAt: serverTimestamp(), ...extra });
+
+  it('a member publishes only their own public key; admins read everyone, others only themselves', async () => {
+    await assertSucceeds(setDoc(pubRef(as('manager'), 'manager'), pub()));
+    await assertFails(setDoc(pubRef(as('manager'), 'caretaker'), pub()));
+    await assertFails(setDoc(pubRef(as('manager'), 'manager'), pub({ publicKey: 'short' })));
+    await assertFails(setDoc(pubRef(as('manager'), 'manager'), pub({ extra: 1 })));
+    await assertSucceeds(getDoc(pubRef(as('admin'), 'manager')));
+    await assertSucceeds(getDoc(pubRef(as('manager'), 'manager')));
+    await assertFails(getDoc(pubRef(as('caretaker'), 'manager')));
+  });
+  it('suspended, revoked and unknown people cannot publish a key', async () => {
+    for (const uid of ['suspended', 'revoked', 'stranger']) {
+      await assertFails(setDoc(pubRef(as(uid), uid), pub()));
+    }
+  });
+
+  it('every active member can read the roster; strangers and revoked people cannot', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(dirRef(ctx.firestore(), 'manager'), { role: 'manager', status: 'active', vaultAccess: false, updatedAt: Timestamp.now() });
+    });
+    for (const uid of ['owner', 'manager', 'caretaker', 'tenant']) {
+      await assertSucceeds(getDoc(dirRef(as(uid), 'manager')));
+      await assertSucceeds(getDocs(collection(as(uid), `orgs/${ORG}/directory`)));
+    }
+    await assertFails(getDoc(dirRef(as('revoked'), 'manager')));
+    await assertFails(getDoc(dirRef(as('stranger'), 'manager')));
+  });
+
+  it('an admin changes a member and the roster in ONE commit; a roster that disagrees is refused', async () => {
+    const db = as('admin');
+    const ok = writeBatch(db);
+    ok.update(memberRef(db, 'manager'), { vaultAccess: true });
+    ok.set(dirRef(db, 'manager'), mirror('manager', { vaultAccess: true }));
+    await assertSucceeds(ok.commit());
+
+    const lie = writeBatch(db);
+    lie.update(memberRef(db, 'caretaker'), { vaultAccess: true });
+    lie.set(dirRef(db, 'caretaker'), mirror('caretaker', { vaultAccess: false }));
+    await assertFails(lie.commit());
+
+    const noMember = writeBatch(db);
+    noMember.set(dirRef(db, 'ghost'), mirror('admin'));
+    await assertFails(noMember.commit());
+  });
+
+  it('a manager cannot write the roster for someone else or for themselves later', async () => {
+    const db = as('manager');
+    const other = writeBatch(db);
+    other.set(dirRef(db, 'caretaker'), mirror('caretaker'));
+    await assertFails(other.commit());
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(dirRef(ctx.firestore(), 'manager'), { role: 'manager', status: 'active', vaultAccess: false, updatedAt: Timestamp.now() });
+    });
+    const self = writeBatch(db);
+    self.set(dirRef(db, 'manager'), mirror('manager'));
+    await assertFails(self.commit());
+  });
+
+  it('a joining person writes their own first roster entry, and it must match the invitation', async () => {
+    const db = as('newbie');
+    const joined = writeBatch(db);
+    joined.update(doc(db, `orgs/${ORG}/invites/inv1`), { status: 'accepted', acceptedBy: 'newbie' });
+    joined.set(memberRef(db, 'newbie'), { role: 'manager', status: 'active', vaultAccess: false, inviteId: 'inv1', codeHash: HASH, createdAt: serverTimestamp() });
+    joined.set(dirRef(db, 'newbie'), mirror('manager'));
+    await assertSucceeds(joined.commit());
+  });
+
+  it('a joining person cannot write a roster entry that is larger than their membership', async () => {
+    const db = as('newbie');
+    const lie = writeBatch(db);
+    lie.update(doc(db, `orgs/${ORG}/invites/inv1`), { status: 'accepted', acceptedBy: 'newbie' });
+    lie.set(memberRef(db, 'newbie'), { role: 'manager', status: 'active', vaultAccess: false, inviteId: 'inv1', codeHash: HASH, createdAt: serverTimestamp() });
+    lie.set(dirRef(db, 'newbie'), mirror('admin'));
+    await assertFails(lie.commit());
+  });
+
+  it('the owner founds the organization with the first roster entry in the same commit', async () => {
+    const db = as('founder');
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'orgs/new9'), { ownerUid: 'founder', name: 'My Houses', keyVersion: 1, createdAt: serverTimestamp() });
+    batch.set(doc(db, 'orgs/new9/members/founder'), { role: 'owner', status: 'active', vaultAccess: true, createdAt: serverTimestamp() });
+    batch.set(doc(db, 'orgs/new9/directory/founder'), { role: 'owner', status: 'active', vaultAccess: true, updatedAt: serverTimestamp() });
+    await assertSucceeds(batch.commit());
+  });
+});
