@@ -483,5 +483,31 @@
   "errorSignInNotEnabled": "Firebase-এ ইমেইল সাইন-ইন বন্ধ আছে। Firebase কনসোলে \"Email link\" সাইন-ইন চালু করুন।",
   "errorSignInDomain": "সাইন-ইন লিংকের ঠিকানা অনুমোদিত নয়। Firebase-এর \"Authorized domains\" দেখুন।",
   "errorInvalidEmail": "ইমেইল ঠিকানাটা ঠিক মনে হচ্ছে না।",
-  "errorTooManyTries": "অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+  "errorTooManyTries": "অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+  "syncTitle": "অন্য ফোনের সঙ্গে সিঙ্ক",
+  "syncNow": "এখনই সিঙ্ক করুন",
+  "syncRunning": "সিঙ্ক হচ্ছে...",
+  "syncNever": "এখনও সিঙ্ক হয়নি।",
+  "syncResult": "শেষ। পাঠানো {sent}, পাওয়া {received}।",
+  "syncOffline": "ইন্টারনেট নেই। আপনার পরিবর্তন এই ফোনে সেভ আছে, পরে পাঠানো হবে।",
+  "syncWaitingKeys": "{count}টি পরিবর্তন মালিকের কাছ থেকে চাবির অপেক্ষায় আছে।",
+  "syncFailed": "সিঙ্ক হয়নি। আবার চেষ্টা করুন।",
+  "syncNoPermission": "সার্ভার অনুমতি দেয়নি। মালিককে আপনার অ্যাক্সেস দেখতে বলুন।",
+  "@syncResult": {
+    "placeholders": {
+      "sent": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "@syncWaitingKeys": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

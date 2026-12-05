@@ -483,5 +483,31 @@
   "errorSignInNotEnabled": "Email sign-in is switched off in Firebase. Switch on \"Email link\" sign-in in the Firebase console.",
   "errorSignInDomain": "The sign-in link address is not allowed. Check \"Authorized domains\" in Firebase.",
   "errorInvalidEmail": "That email address does not look right.",
-  "errorTooManyTries": "Too many tries. Wait a few minutes and try again."
+  "errorTooManyTries": "Too many tries. Wait a few minutes and try again.",
+  "syncTitle": "Sync with other phones",
+  "syncNow": "Sync now",
+  "syncRunning": "Syncing...",
+  "syncNever": "Not synced yet.",
+  "syncResult": "Done. Sent {sent}, received {received}.",
+  "syncOffline": "No internet. Your changes are saved on this phone and will be sent later.",
+  "syncWaitingKeys": "{count} changes are waiting for keys from the Owner.",
+  "syncFailed": "Sync did not work. Try again.",
+  "syncNoPermission": "The server refused. Ask the Owner to check your access.",
+  "@syncResult": {
+    "placeholders": {
+      "sent": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "@syncWaitingKeys": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

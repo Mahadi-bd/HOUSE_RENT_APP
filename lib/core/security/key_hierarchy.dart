@@ -117,6 +117,9 @@ class KeyRing {
   void put(int epoch, String scope, List<int> key) =>
       (_keys[epoch] ??= {})[scope] = List<int>.unmodifiable(key);
 
+  /// Forgets every key of [epoch] (used when a rotation could not be committed).
+  void removeEpoch(int epoch) => _keys.remove(epoch);
+
   /// Adds every key of [other] (a newly received grant) to this ring.
   void merge(KeyRing other) {
     other._keys.forEach((epoch, scopes) {
@@ -169,6 +172,22 @@ class MemberKeyPair {
 
   /// The public half, stored on the member record so admins can wrap keys for them.
   final SimplePublicKey publicKey;
+
+  /// Rebuilds a key pair saved earlier with [privateBytes] and [publicKey].
+  static MemberKeyPair restore({required List<int> privateBytes, required List<int> publicBytes}) {
+    final pair = SimpleKeyPairData(
+      privateBytes,
+      publicKey: SimplePublicKey(publicBytes, type: KeyPairType.x25519),
+      type: KeyPairType.x25519,
+    );
+    return MemberKeyPair._(pair, pair.publicKey);
+  }
+
+  /// The private half. Keep it only in the Keystore/Keychain.
+  Future<List<int>> privateBytes() => _pair.extractPrivateKeyBytes();
+
+  /// The public half as text (published on the relay).
+  String get publicKeyBase64 => base64Encode(publicKey.bytes);
 
   /// Makes a new key pair.
   static Future<MemberKeyPair> generate() async {

@@ -483,5 +483,31 @@
   "errorSignInNotEnabled": "Firebase में ईमेल साइन-इन बंद है। Firebase कंसोल में \"Email link\" साइन-इन चालू करें।",
   "errorSignInDomain": "साइन-इन लिंक का पता अनुमत नहीं है। Firebase में \"Authorized domains\" जाँचें।",
   "errorInvalidEmail": "ईमेल पता सही नहीं लग रहा।",
-  "errorTooManyTries": "बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।"
+  "errorTooManyTries": "बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।",
+  "syncTitle": "दूसरे फ़ोनों से सिंक",
+  "syncNow": "अभी सिंक करें",
+  "syncRunning": "सिंक हो रहा है...",
+  "syncNever": "अभी सिंक नहीं हुआ।",
+  "syncResult": "पूरा हुआ। भेजे {sent}, मिले {received}।",
+  "syncOffline": "इंटरनेट नहीं है। आपके बदलाव इस फ़ोन में सुरक्षित हैं, बाद में भेजे जाएंगे।",
+  "syncWaitingKeys": "{count} बदलाव मालिक से चाबी की प्रतीक्षा में हैं।",
+  "syncFailed": "सिंक नहीं हुआ। फिर कोशिश करें।",
+  "syncNoPermission": "सर्वर ने मना किया। मालिक से अपनी पहुँच जाँचने को कहें।",
+  "@syncResult": {
+    "placeholders": {
+      "sent": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "@syncWaitingKeys": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }
