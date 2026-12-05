@@ -30,3 +30,14 @@ offline then online; a member without a key keeps that record local.
 - Foreign keys are switched off while applying (a tenant phone never receives the property row). The sending phone already enforced them.
 - One query per scope per round: with many tenants this will be optimized (grouping scopes) after a real-phone test.
 - Firestore needs the composite index in `firebase/firestore.indexes.json` (deploy it, or click the link Firestore prints once).
+
+## Step 3.1: keys and the Sync button (written, not yet tried on a phone)
+- `KeyService`: each phone makes one key pair (private half only in secure storage) and publishes the public half. The Owner or an Admin makes a key for
+  every property and tenant that exists, wraps the right keys for each member for that member's public key, and stores the bundles (`grants`). A bundle is
+  rewritten only when its content changed. A member fetches their own bundle and adds its keys to their ring (kept in secure storage).
+- **Removing a member** (`removeMember`): new keys for everything, new bundles for everybody left, and the member's status change, all in ONE commit.
+  The rules refuse a removal without the new key version. If the commit fails, the new keys are forgotten again.
+- Firestore: public keys (`pubkeys/{uid}`) and a roster everybody can read (`directory/{uid}`, mirrors the member document). 60 rules tests.
+- App: a **Sync** card on the dashboard (one automatic sync when it opens, plus a button). It does: create the organization online (owner, first time),
+  publish key, fetch key bundle, hand out keys (owner/admin), send and receive records. Messages: not connected to Firebase, offline, waiting for keys, refused.
+- **Not built yet:** screens to invite or remove members (the removal logic exists but has no button), and the erase operation for hard deletes.
