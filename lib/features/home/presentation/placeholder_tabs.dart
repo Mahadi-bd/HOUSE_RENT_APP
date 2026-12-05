@@ -10,6 +10,7 @@ import 'package:rent_solution/core/utils/async_value_x.dart';
 import 'package:rent_solution/data/repositories/repository_providers.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
 import 'package:rent_solution/features/tenants/presentation/tenant_home_screen.dart';
+import 'package:rent_solution/features/sync/presentation/sync_card.dart';
 import 'package:rent_solution/shared/widgets/brand_footer.dart';
 import 'package:rent_solution/shared/widgets/brand_header.dart';
 import 'package:rent_solution/shared/widgets/empty_state.dart';
@@ -59,6 +60,7 @@ class DashboardTab extends ConsumerWidget {
             label: Text(t.openExpenses),
           ),
         ],
+        const SyncCard(),
         OutlinedButton.icon(
           onPressed: () => context.push(RouteNames.about),
           icon: const Icon(Icons.info_outline),

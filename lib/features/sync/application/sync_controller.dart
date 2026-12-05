@@ -1,0 +1,106 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rent_solution/core/permissions/permission_matrix.dart';
+import 'package:rent_solution/core/permissions/role.dart';
+import 'package:rent_solution/core/security/key_hierarchy.dart';
+import 'package:rent_solution/core/storage/key_value_store.dart';
+import 'package:rent_solution/core/utils/async_value_x.dart';
+import 'package:rent_solution/data/local/open_database.dart';
+import 'package:rent_solution/data/repositories/repository_providers.dart';
+import 'package:rent_solution/data/sync/firestore_key_transport.dart';
+import 'package:rent_solution/data/sync/firestore_relay.dart';
+import 'package:rent_solution/data/sync/key_service.dart';
+import 'package:rent_solution/data/sync/sender_policy.dart';
+import 'package:rent_solution/data/sync/sync_engine.dart';
+import 'package:rent_solution/features/organization/data/organization_repository.dart';
+
+/// What the sync card shows.
+class SyncUiState {
+  /// Creates the state.
+  const SyncUiState({this.running = false, this.report, this.error, this.lastAt});
+
+  /// A sync is in progress.
+  final bool running;
+
+  /// The result of the last finished sync.
+  final SyncReport? report;
+
+  /// The error of the last sync (null when it worked).
+  final Object? error;
+
+  /// When the last sync finished.
+  final DateTime? lastAt;
+}
+
+/// The key ring of this member (filled from secure storage and from key bundles).
+final keyRingProvider = Provider<KeyRing>((ref) => KeyRing());
+
+/// Runs a full sync: keys first, then records.
+class SyncController extends Notifier<SyncUiState> {
+  @override
+  SyncUiState build() => const SyncUiState();
+
+  /// Syncs now. Never throws; the result is in [state].
+  Future<void> syncNow() async {
+    if (state.running) {
+      return;
+    }
+    state = SyncUiState(running: true, report: state.report, lastAt: state.lastAt);
+    try {
+      if (Firebase.app().options.projectId.startsWith('placeholder')) {
+        throw StateError('firebase_not_configured');
+      }
+      final ctx = await ref.read(writeContextProvider.future);
+      final db = await ref.read(appDatabaseProvider.future);
+      final org = await ref.read(localOrganizationProvider.future);
+      final access = ref.read(memberAccessProvider).dataOrNull;
+      final ring = ref.read(keyRingProvider);
+      const store = SecureKeyValueStore();
+      final transport = FirestoreKeyTransport(orgId: ctx.orgId, uid: ctx.userId);
+      final keys = KeyService(orgId: ctx.orgId, uid: ctx.userId, transport: transport, ring: ring, store: store, db: db);
+
+      await keys.loadRing();
+      if (access?.role == Role.owner) {
+        await transport.ensureOrganization(name: org?.name ?? 'My properties');
+      }
+      await keys.publishMyKey();
+      await keys.refreshMyKeys();
+      if (access?.role == Role.owner || access?.role == Role.admin) {
+        await keys.grantAll();
+      }
+
+      final roster = await transport.roster();
+      final policy = DirectorySenderPolicy({
+        for (final e in roster.values.where((e) => e.active))
+          e.uid: MemberAccess(
+            role: e.role,
+            vaultAccess: e.vaultAccess,
+            grants: e.vaultAccess ? {Permission.tenantSensitiveRead, Permission.tenantSensitiveWrite} : const {},
+            propertyScope: e.propertyScope,
+            linkedTenantId: e.linkedTenantId,
+          ),
+      });
+      final engine = SyncEngine(
+        db: db,
+        relay: FirestoreRelay(ctx.orgId),
+        ring: ring,
+        me: SyncIdentity(orgId: ctx.orgId, uid: ctx.userId, deviceId: ctx.deviceId),
+        cursors: store,
+        policy: policy,
+      );
+      final report = await engine.syncOnce();
+      ref.read(dataRevisionProvider.notifier).bump();
+      state = SyncUiState(report: report, lastAt: DateTime.now());
+    } on Object catch (e) {
+      state = SyncUiState(error: e, report: state.report, lastAt: state.lastAt);
+    }
+  }
+}
+
+/// The sync controller.
+final syncControllerProvider = NotifierProvider<SyncController, SyncUiState>(SyncController.new);
+
+/// Runs one sync when the dashboard first opens (the person can also press the button).
+final autoSyncProvider = FutureProvider<void>((ref) async {
+  await ref.read(syncControllerProvider.notifier).syncNow();
+});
