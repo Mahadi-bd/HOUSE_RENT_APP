@@ -509,5 +509,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "syncSlow": "Sync is taking too long. Check the internet, and that the database was created in Firebase.",
+  "syncNoDatabase": "The Firebase database does not exist yet. Create it in the Firebase console (Firestore Database > Create database).",
+  "syncNoIndex": "Firebase needs one search index for sync. Create it in Firestore > Indexes (see the setup guide)."
 }

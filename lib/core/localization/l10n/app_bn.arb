@@ -509,5 +509,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "syncSlow": "সিঙ্কে অনেক সময় লাগছে। ইন্টারনেট দেখুন, আর Firebase-এ ডেটাবেস বানানো হয়েছে কি না দেখুন।",
+  "syncNoDatabase": "Firebase-এ ডেটাবেস এখনও বানানো হয়নি। Firebase কনসোলে Firestore Database > Create database করুন।",
+  "syncNoIndex": "সিঙ্কের জন্য Firebase-এ একটা সার্চ ইনডেক্স লাগবে। Firestore > Indexes-এ বানান (গাইড দেখুন)।"
 }
