@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rent_solution/core/permissions/permission_matrix.dart';
@@ -40,13 +42,21 @@ class SyncController extends Notifier<SyncUiState> {
   @override
   SyncUiState build() => const SyncUiState();
 
-  /// Syncs now. Never throws; the result is in [state].
+  /// Syncs now. Never throws; the result is in [state]. Gives up after 60 seconds.
   Future<void> syncNow() async {
     if (state.running) {
       return;
     }
     state = SyncUiState(running: true, report: state.report, lastAt: state.lastAt);
     try {
+      await _sync().timeout(const Duration(seconds: 60));
+    } on Object catch (e) {
+      state = SyncUiState(error: e, report: state.report, lastAt: state.lastAt);
+    }
+  }
+
+  Future<void> _sync() async {
+    {
       if (Firebase.app().options.projectId.startsWith('placeholder')) {
         throw StateError('firebase_not_configured');
       }
@@ -91,8 +101,6 @@ class SyncController extends Notifier<SyncUiState> {
       final report = await engine.syncOnce();
       ref.read(dataRevisionProvider.notifier).bump();
       state = SyncUiState(report: report, lastAt: DateTime.now());
-    } on Object catch (e) {
-      state = SyncUiState(error: e, report: state.report, lastAt: state.lastAt);
     }
   }
 }

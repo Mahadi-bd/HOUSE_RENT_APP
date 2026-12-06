@@ -57,6 +57,15 @@ String syncErrorText(AppLocalizations t, Object error) {
   if (text.contains('firebase_not_configured')) {
     return t.errorFirebaseNotReady;
   }
+  if (text.contains('TimeoutException')) {
+    return t.syncSlow;
+  }
+  if (text.contains('not-found') || text.contains('NOT_FOUND')) {
+    return t.syncNoDatabase;
+  }
+  if (text.contains('failed-precondition') || text.contains('requires an index')) {
+    return t.syncNoIndex;
+  }
   if (text.contains('permission-denied')) {
     return t.syncNoPermission;
   }
