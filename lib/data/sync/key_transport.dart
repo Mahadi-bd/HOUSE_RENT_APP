@@ -11,10 +11,14 @@ class RosterEntry {
     this.vaultAccess = false,
     this.propertyScope = const {},
     this.linkedTenantId,
+    this.label,
   });
 
   /// Firebase uid.
   final String uid;
+
+  /// A readable name for the member (their email), shown in the member list.
+  final String? label;
 
   /// Role.
   final Role role;
@@ -62,7 +66,7 @@ class GrantEnvelope {
 /// Where public keys, the roster and key bundles are kept (Firestore in the app).
 abstract interface class KeyTransport {
   /// Owner only: creates the organization, the owner membership and the roster entry if missing.
-  Future<void> ensureOrganization({required String name});
+  Future<void> ensureOrganization({required String name, String? label});
 
   /// Publishes this member's public key.
   Future<void> publishPublicKey(String publicKeyBase64);
@@ -122,10 +126,10 @@ class InMemoryKeyTransport implements KeyTransport {
   final String uid;
 
   @override
-  Future<void> ensureOrganization({required String name}) async {
+  Future<void> ensureOrganization({required String name, String? label}) async {
     if (!server.orgExists) {
       server.orgExists = true;
-      server.members[uid] = RosterEntry(uid: uid, role: Role.owner, status: 'active', vaultAccess: true);
+      server.members[uid] = RosterEntry(uid: uid, role: Role.owner, status: 'active', vaultAccess: true, label: label);
     }
   }
 
@@ -164,6 +168,7 @@ class InMemoryKeyTransport implements KeyTransport {
       vaultAccess: member.vaultAccess,
       propertyScope: member.propertyScope,
       linkedTenantId: member.linkedTenantId,
+      label: member.label,
     );
     server.epoch = newEpoch;
     server.grants.addAll(grants);

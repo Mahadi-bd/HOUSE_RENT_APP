@@ -27,6 +27,7 @@ class FirestoreKeyTransport implements KeyTransport {
         'vaultAccess': e.vaultAccess,
         'propertyScope': e.propertyScope.toList(),
         if (e.linkedTenantId != null) 'linkedTenantId': e.linkedTenantId,
+        if (e.label != null && e.label!.isNotEmpty) 'label': e.label,
         'updatedAt': FieldValue.serverTimestamp(),
       };
 
@@ -38,7 +39,7 @@ class FirestoreKeyTransport implements KeyTransport {
       };
 
   @override
-  Future<void> ensureOrganization({required String name}) async {
+  Future<void> ensureOrganization({required String name, String? label}) async {
     // A member may always read their own member document, even when it does not exist yet.
     if ((await _member(uid).get()).exists) {
       return;
@@ -55,6 +56,7 @@ class FirestoreKeyTransport implements KeyTransport {
         'role': 'owner',
         'status': 'active',
         'vaultAccess': true,
+        if (label != null && label.isNotEmpty) 'label': label,
         'updatedAt': FieldValue.serverTimestamp(),
       });
     await batch.commit();
@@ -83,6 +85,7 @@ class FirestoreKeyTransport implements KeyTransport {
           vaultAccess: d.data()['vaultAccess'] as bool? ?? false,
           propertyScope: {...((d.data()['propertyScope'] as List<dynamic>?) ?? const []).cast<String>()},
           linkedTenantId: d.data()['linkedTenantId'] as String?,
+          label: d.data()['label'] as String?,
         ),
     };
   }

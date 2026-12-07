@@ -20,7 +20,9 @@ String? redirectFor({
     case SessionStage.signedOut:
       return location == RouteNames.signIn ? null : RouteNames.signIn;
     case SessionStage.needsOrganization:
-      return location == RouteNames.createOrganization ? null : RouteNames.createOrganization;
+      return location == RouteNames.createOrganization || location == RouteNames.join
+          ? null
+          : RouteNames.createOrganization;
     case SessionStage.ready:
       if (access == null || access.status != MemberStatus.active) {
         return location == RouteNames.noAccess ? null : RouteNames.noAccess;
@@ -29,6 +31,7 @@ String? redirectFor({
         RouteNames.splash,
         RouteNames.signIn,
         RouteNames.createOrganization,
+        RouteNames.join,
         RouteNames.noAccess,
         RouteNames.recovery,
       };

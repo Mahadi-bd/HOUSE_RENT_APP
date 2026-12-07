@@ -512,5 +512,60 @@
   },
   "syncSlow": "সিঙ্কে অনেক সময় লাগছে। ইন্টারনেট দেখুন, আর Firebase-এ ডেটাবেস বানানো হয়েছে কি না দেখুন।",
   "syncNoDatabase": "Firebase-এ ডেটাবেস এখনও বানানো হয়নি। Firebase কনসোলে Firestore Database > Create database করুন।",
-  "syncNoIndex": "সিঙ্কের জন্য Firebase-এ একটা সার্চ ইনডেক্স লাগবে। Firestore > Indexes-এ বানান (গাইড দেখুন)।"
+  "syncNoIndex": "সিঙ্কের জন্য Firebase-এ একটা সার্চ ইনডেক্স লাগবে। Firestore > Indexes-এ বানান (গাইড দেখুন)।",
+  "joinTitle": "আমন্ত্রণ কোড দিয়ে যোগ দিন",
+  "joinHint": "আগে সাইন-ইন করুন, তারপর মালিকের পাঠানো কোডটা পেস্ট করুন।",
+  "joinCodeLabel": "আমন্ত্রণ কোড",
+  "joinPreview": "আপনি {role} হিসেবে যোগ দেবেন",
+  "joinButton": "যোগ দিন",
+  "joinHaveCode": "আমার কাছে আমন্ত্রণ কোড আছে",
+  "joinInvalid": "এটা সঠিক আমন্ত্রণ কোড নয়।",
+  "joinRefused": "সার্ভার এই আমন্ত্রণ নেয়নি। এটা অন্য ইমেইলের জন্য, মেয়াদ-শেষ বা আগেই ব্যবহার হয়ে থাকতে পারে।",
+  "joinFailed": "যোগ দেওয়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+  "membersTitle": "সদস্য",
+  "openMembers": "সদস্য ও আমন্ত্রণ",
+  "inviteMember": "কাউকে আমন্ত্রণ করুন",
+  "inviteEmail": "তাঁর ইমেইল ঠিকানা",
+  "inviteRole": "ভূমিকা",
+  "inviteVault": "গোপন তথ্য (এনআইডি, কাগজ) দেখতে পারবেন",
+  "inviteProperties": "যে বাড়িগুলোতে কাজ করবেন (কোনোটা না বাছলে সব)",
+  "inviteTenant": "কোন ভাড়াটিয়া?",
+  "inviteCreateButton": "আমন্ত্রণ তৈরি করুন",
+  "inviteCheck": "ইমেইল ঠিকানা দেখুন (ভাড়াটিয়ার আমন্ত্রণে ভাড়াটিয়াও বাছুন)।",
+  "inviteCodeTitle": "আমন্ত্রণ কোড",
+  "inviteCodeHint": "এটা তাঁকে পাঠান। এটা একবারই কাজ করে, শুধু তাঁর ইমেইলের জন্য, ৬ দিন। তিনি যোগ দিলে দুই ফোনেই \"এখনই সিঙ্ক করুন\" চাপুন।",
+  "inviteMessage": "{org}: Rent Solution-এ যোগ দিন। {email} দিয়ে সাইন-ইন করুন, \"আমার কাছে আমন্ত্রণ কোড আছে\" চাপুন এবং এটা পেস্ট করুন: {code}",
+  "inviteCopy": "কপি",
+  "inviteCopied": "কপি হয়েছে",
+  "closeButton": "বন্ধ",
+  "memberRemove": "সরান",
+  "memberRemoveTitle": "এই সদস্যকে সরাবেন?",
+  "memberRemoveWarn": "তিনি এখনই অ্যাক্সেস হারাবেন। বাকি সবাই নতুন চাবি পাবেন, তাই এখন থেকে তৈরি কিছুই তিনি পড়তে পারবেন না। যা তাঁর ফোনে আগেই সেভ হয়েছে সেটা থেকে যাবে।",
+  "memberRemovedMsg": "সদস্য সরানো হয়েছে",
+  "membersFailed": "কাজটা শেষ হয়নি। ইন্টারনেট দেখুন, আর মালিক বা অ্যাডমিন হিসেবে সাইন-ইন আছেন কি না দেখুন।",
+  "statusActive": "সক্রিয়",
+  "statusSuspended": "স্থগিত",
+  "statusRemoved": "সরানো",
+  "noMembers": "এখনও কোনো সদস্য নেই।",
+  "youLabel": "(আপনি)",
+  "@joinPreview": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteMessage": {
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

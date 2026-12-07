@@ -512,5 +512,60 @@
   },
   "syncSlow": "Sync is taking too long. Check the internet, and that the database was created in Firebase.",
   "syncNoDatabase": "The Firebase database does not exist yet. Create it in the Firebase console (Firestore Database > Create database).",
-  "syncNoIndex": "Firebase needs one search index for sync. Create it in Firestore > Indexes (see the setup guide)."
+  "syncNoIndex": "Firebase needs one search index for sync. Create it in Firestore > Indexes (see the setup guide).",
+  "joinTitle": "Join with an invite code",
+  "joinHint": "Sign in first, then paste the code the Owner sent you.",
+  "joinCodeLabel": "Invite code",
+  "joinPreview": "You will join as {role}",
+  "joinButton": "Join",
+  "joinHaveCode": "I have an invite code",
+  "joinInvalid": "This is not a valid invite code.",
+  "joinRefused": "The server did not accept this invite. It may be for another email, expired or already used.",
+  "joinFailed": "Could not join. Check the internet and try again.",
+  "membersTitle": "Members",
+  "openMembers": "Members and invitations",
+  "inviteMember": "Invite someone",
+  "inviteEmail": "Their email address",
+  "inviteRole": "Role",
+  "inviteVault": "May see private details (NID, documents)",
+  "inviteProperties": "Properties they work with (none ticked = all)",
+  "inviteTenant": "Which tenant is this?",
+  "inviteCreateButton": "Create invitation",
+  "inviteCheck": "Check the email address (and choose the tenant for a tenant invitation).",
+  "inviteCodeTitle": "Invitation code",
+  "inviteCodeHint": "Send this to them. It works once, only for their email address, for 6 days. After they join, press Sync now on both phones.",
+  "inviteMessage": "{org}: please join on Rent Solution. Sign in with {email}, choose \"I have an invite code\" and paste this: {code}",
+  "inviteCopy": "Copy",
+  "inviteCopied": "Copied",
+  "closeButton": "Close",
+  "memberRemove": "Remove",
+  "memberRemoveTitle": "Remove this member?",
+  "memberRemoveWarn": "They lose access now. Everybody else gets new keys, so this person cannot read anything created from now on. What they already saved on their phone stays there.",
+  "memberRemovedMsg": "Member removed",
+  "membersFailed": "Could not complete. Check the internet and that you are signed in as Owner or Admin.",
+  "statusActive": "Active",
+  "statusSuspended": "Suspended",
+  "statusRemoved": "Removed",
+  "noMembers": "No members yet.",
+  "youLabel": "(you)",
+  "@joinPreview": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteMessage": {
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }

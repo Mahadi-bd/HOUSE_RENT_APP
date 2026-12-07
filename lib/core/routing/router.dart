@@ -17,6 +17,8 @@ import 'package:rent_solution/features/payments/presentation/payments_tab.dart';
 import 'package:rent_solution/features/payments/presentation/record_payment_screen.dart';
 import 'package:rent_solution/features/properties/presentation/properties_screen.dart';
 import 'package:rent_solution/features/archive/presentation/archive_screen.dart';
+import 'package:rent_solution/features/members/presentation/members_screen.dart';
+import 'package:rent_solution/features/organization/presentation/join_organization_screen.dart';
 import 'package:rent_solution/features/archive/presentation/legal_screen.dart';
 import 'package:rent_solution/features/expenses/presentation/add_expense_screen.dart';
 import 'package:rent_solution/features/expenses/presentation/expenses_screen.dart';
@@ -93,6 +95,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const CreateOrganizationScreen(),
       ),
       GoRoute(path: RouteNames.about, builder: (context, state) => const AboutScreen()),
+      GoRoute(path: RouteNames.join, builder: (context, state) => const JoinOrganizationScreen()),
       GoRoute(path: RouteNames.recovery, builder: (context, state) => const RecoveryScreen()),
       GoRoute(path: RouteNames.noAccess, builder: (context, state) => const NoAccessScreen()),
       ShellRoute(
@@ -151,6 +154,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          GoRoute(path: RouteNames.members, builder: (context, state) => const MembersScreen()),
           GoRoute(
             path: RouteNames.archive,
             builder: (context, state) => const ArchiveScreen(),

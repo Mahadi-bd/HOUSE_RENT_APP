@@ -50,4 +50,10 @@ abstract final class RouteNames {
 
   /// Deleted Items Archive.
   static const archive = '/archive';
+
+  /// Join an organization with an invite code.
+  static const join = '/join';
+
+  /// Members and invitations.
+  static const members = '/members';
 }

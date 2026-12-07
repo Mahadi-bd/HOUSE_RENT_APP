@@ -512,5 +512,60 @@
   },
   "syncSlow": "सिंक में बहुत समय लग रहा है। इंटरनेट जाँचें, और देखें कि Firebase में डेटाबेस बना है।",
   "syncNoDatabase": "Firebase में डेटाबेस अभी बना नहीं है। Firebase कंसोल में Firestore Database > Create database करें।",
-  "syncNoIndex": "सिंक के लिए Firebase में एक सर्च इंडेक्स चाहिए। Firestore > Indexes में बनाएं (गाइड देखें)।"
+  "syncNoIndex": "सिंक के लिए Firebase में एक सर्च इंडेक्स चाहिए। Firestore > Indexes में बनाएं (गाइड देखें)।",
+  "joinTitle": "आमंत्रण कोड से जुड़ें",
+  "joinHint": "पहले साइन-इन करें, फिर मालिक का भेजा कोड पेस्ट करें।",
+  "joinCodeLabel": "आमंत्रण कोड",
+  "joinPreview": "आप {role} के रूप में जुड़ेंगे",
+  "joinButton": "जुड़ें",
+  "joinHaveCode": "मेरे पास आमंत्रण कोड है",
+  "joinInvalid": "यह सही आमंत्रण कोड नहीं है।",
+  "joinRefused": "सर्वर ने यह आमंत्रण नहीं माना। यह किसी और ईमेल का, समाप्त या पहले इस्तेमाल हुआ हो सकता है।",
+  "joinFailed": "जुड़ नहीं सके। इंटरनेट जाँचकर फिर कोशिश करें।",
+  "membersTitle": "सदस्य",
+  "openMembers": "सदस्य और आमंत्रण",
+  "inviteMember": "किसी को आमंत्रित करें",
+  "inviteEmail": "उनका ईमेल पता",
+  "inviteRole": "भूमिका",
+  "inviteVault": "निजी जानकारी (एनआईडी, कागज़) देख सकते हैं",
+  "inviteProperties": "जिन संपत्तियों पर काम करेंगे (कोई न चुनें = सब)",
+  "inviteTenant": "कौन-सा किरायेदार?",
+  "inviteCreateButton": "आमंत्रण बनाएं",
+  "inviteCheck": "ईमेल पता जाँचें (किरायेदार के आमंत्रण में किरायेदार भी चुनें)।",
+  "inviteCodeTitle": "आमंत्रण कोड",
+  "inviteCodeHint": "यह उन्हें भेजें। यह एक ही बार, सिर्फ उनके ईमेल के लिए, 6 दिन चलता है। उनके जुड़ने पर दोनों फ़ोनों में \"अभी सिंक करें\" दबाएं।",
+  "inviteMessage": "{org}: Rent Solution में जुड़ें। {email} से साइन-इन करें, \"मेरे पास आमंत्रण कोड है\" चुनें और यह पेस्ट करें: {code}",
+  "inviteCopy": "कॉपी",
+  "inviteCopied": "कॉपी हुआ",
+  "closeButton": "बंद करें",
+  "memberRemove": "हटाएं",
+  "memberRemoveTitle": "इस सदस्य को हटाएं?",
+  "memberRemoveWarn": "वे अभी पहुँच खो देंगे। बाकी सबको नई चाबियाँ मिलेंगी, इसलिए अब से बना कुछ भी वे नहीं पढ़ सकेंगे। जो उनके फ़ोन में पहले से सहेजा है वह वहीं रहेगा।",
+  "memberRemovedMsg": "सदस्य हटाया गया",
+  "membersFailed": "काम पूरा नहीं हुआ। इंटरनेट जाँचें और देखें कि आप मालिक या एडमिन के रूप में साइन-इन हैं।",
+  "statusActive": "सक्रिय",
+  "statusSuspended": "निलंबित",
+  "statusRemoved": "हटाया गया",
+  "noMembers": "अभी कोई सदस्य नहीं।",
+  "youLabel": "(आप)",
+  "@joinPreview": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "@inviteMessage": {
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }
