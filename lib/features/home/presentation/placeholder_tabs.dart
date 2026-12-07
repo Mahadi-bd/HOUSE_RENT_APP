@@ -66,6 +66,14 @@ class DashboardTab extends ConsumerWidget {
           icon: const Icon(Icons.info_outline),
           label: Text(t.openAbout),
         ),
+        if (access?.can(Permission.membersManage) ?? false) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.push(RouteNames.members),
+            icon: const Icon(Icons.group_outlined),
+            label: Text(t.openMembers),
+          ),
+        ],
         if (canArchive) ...[
           const SizedBox(height: 8),
           OutlinedButton.icon(

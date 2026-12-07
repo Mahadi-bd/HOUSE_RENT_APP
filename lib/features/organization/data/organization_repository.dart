@@ -21,6 +21,88 @@ class OrganizationRepository {
   final AppDatabase _db;
   final LocalSecrets _secrets;
 
+  /// Joins an organization that already exists on the server (an invited person). The organization
+  /// row, the user and the membership are created on this phone; everything else arrives by sync.
+  Future<void> joinOrganization({
+    required String uid,
+    required String orgId,
+    required String orgName,
+    required Role role,
+    required bool vaultAccess,
+    required Set<String> propertyScope,
+    required String? linkedTenantId,
+    String? displayName,
+    String? email,
+  }) async {
+    final deviceId = await _secrets.deviceId();
+    final now = DateTime.now().toUtc();
+    final stamp = hlcNow(deviceId);
+    // A tenant's own record has not arrived yet, so the link to it cannot be checked here.
+    await _db.customStatement('PRAGMA foreign_keys = OFF');
+    try {
+      await _db.transaction(() async {
+        await _db.into(_db.organizations).insert(
+              OrganizationsCompanion.insert(
+                id: orgId,
+                orgId: orgId,
+                createdAt: now,
+                updatedAt: now,
+                createdBy: uid,
+                deviceId: deviceId,
+                hlc: stamp,
+                name: orgName,
+                ownerUid: 'unknown',
+              ),
+            );
+        await _db.into(_db.appUsers).insertOnConflictUpdate(
+              AppUsersCompanion.insert(
+                id: uid,
+                orgId: orgId,
+                createdAt: now,
+                updatedAt: now,
+                createdBy: uid,
+                deviceId: deviceId,
+                hlc: stamp,
+                name: displayName ?? '',
+                email: email ?? '',
+              ),
+            );
+        await _db.into(_db.memberships).insert(
+              MembershipsCompanion.insert(
+                id: newId(),
+                orgId: orgId,
+                createdAt: now,
+                updatedAt: now,
+                createdBy: uid,
+                deviceId: deviceId,
+                hlc: stamp,
+                userId: uid,
+                role: role,
+                status: MemberStatus.active,
+                vaultAccess: Value(vaultAccess),
+                propertyScope: Value(jsonEncode(propertyScope.toList()..sort())),
+                grants: Value(jsonEncode(vaultAccess ? ['tenantSensitiveRead', 'tenantSensitiveWrite'] : <String>[])),
+                linkedTenantId: Value(linkedTenantId),
+              ),
+            );
+        await _db.into(_db.appSettings).insert(
+              AppSettingsCompanion.insert(
+                id: newId(),
+                orgId: orgId,
+                createdAt: now,
+                updatedAt: now,
+                createdBy: uid,
+                deviceId: deviceId,
+                hlc: stamp,
+                userId: uid,
+              ),
+            );
+      });
+    } finally {
+      await _db.customStatement('PRAGMA foreign_keys = ON');
+    }
+  }
+
   /// Creates the organization, the owner's user row, membership and settings in one transaction.
   Future<void> createOrganization({
     required String uid,

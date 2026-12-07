@@ -19,7 +19,7 @@ import 'package:rent_solution/features/organization/data/organization_repository
 /// What the sync card shows.
 class SyncUiState {
   /// Creates the state.
-  const SyncUiState({this.running = false, this.report, this.error, this.lastAt});
+  const SyncUiState({this.running = false, this.report, this.error, this.lastAt, this.stage});
 
   /// A sync is in progress.
   final bool running;
@@ -32,6 +32,9 @@ class SyncUiState {
 
   /// When the last sync finished.
   final DateTime? lastAt;
+
+  /// The step a running (or failed) sync is at, so a stuck sync can be diagnosed.
+  final String? stage;
 }
 
 /// The key ring of this member (filled from secure storage and from key bundles).
@@ -42,16 +45,24 @@ class SyncController extends Notifier<SyncUiState> {
   @override
   SyncUiState build() => const SyncUiState();
 
+  String _stage = 'start';
+
+  void _at(String stage) {
+    _stage = stage;
+    state = SyncUiState(running: true, report: state.report, lastAt: state.lastAt, stage: stage);
+  }
+
   /// Syncs now. Never throws; the result is in [state]. Gives up after 60 seconds.
   Future<void> syncNow() async {
     if (state.running) {
       return;
     }
-    state = SyncUiState(running: true, report: state.report, lastAt: state.lastAt);
+    _stage = 'start';
+    state = SyncUiState(running: true, report: state.report, lastAt: state.lastAt, stage: _stage);
     try {
       await _sync().timeout(const Duration(seconds: 60));
     } on Object catch (e) {
-      state = SyncUiState(error: e, report: state.report, lastAt: state.lastAt);
+      state = SyncUiState(error: e, report: state.report, lastAt: state.lastAt, stage: _stage);
     }
   }
 
@@ -60,6 +71,7 @@ class SyncController extends Notifier<SyncUiState> {
       if (Firebase.app().options.projectId.startsWith('placeholder')) {
         throw StateError('firebase_not_configured');
       }
+      _at('local data');
       final ctx = await ref.read(writeContextProvider.future);
       final db = await ref.read(appDatabaseProvider.future);
       final org = await ref.read(localOrganizationProvider.future);
@@ -69,16 +81,22 @@ class SyncController extends Notifier<SyncUiState> {
       final transport = FirestoreKeyTransport(orgId: ctx.orgId, uid: ctx.userId);
       final keys = KeyService(orgId: ctx.orgId, uid: ctx.userId, transport: transport, ring: ring, store: store, db: db);
 
+      _at('saved keys');
       await keys.loadRing();
+      _at('organization on server');
       if (access?.role == Role.owner) {
         await transport.ensureOrganization(name: org?.name ?? 'My properties');
       }
+      _at('publishing my key');
       await keys.publishMyKey();
+      _at('fetching my keys');
       await keys.refreshMyKeys();
+      _at('handing out keys');
       if (access?.role == Role.owner || access?.role == Role.admin) {
         await keys.grantAll();
       }
 
+      _at('member list');
       final roster = await transport.roster();
       final policy = DirectorySenderPolicy({
         for (final e in roster.values.where((e) => e.active))
@@ -98,9 +116,10 @@ class SyncController extends Notifier<SyncUiState> {
         cursors: store,
         policy: policy,
       );
+      _at('sending and receiving records');
       final report = await engine.syncOnce();
       ref.read(dataRevisionProvider.notifier).bump();
-      state = SyncUiState(report: report, lastAt: DateTime.now());
+      state = SyncUiState(report: report, lastAt: DateTime.now(), stage: _stage);
     }
   }
 }
@@ -110,5 +129,6 @@ final syncControllerProvider = NotifierProvider<SyncController, SyncUiState>(Syn
 
 /// Runs one sync when the dashboard first opens (the person can also press the button).
 final autoSyncProvider = FutureProvider<void>((ref) async {
+  await Future<void>.delayed(const Duration(milliseconds: 300)); // never during the first screen build
   await ref.read(syncControllerProvider.notifier).syncNow();
 });

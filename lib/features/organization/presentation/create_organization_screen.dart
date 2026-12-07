@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rent_solution/core/brand/brand_config.dart';
 import 'package:rent_solution/core/localization/generated/app_localizations.dart';
+import 'package:rent_solution/core/routing/route_names.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
 import 'package:rent_solution/shared/widgets/language_dropdown.dart';
 
@@ -56,6 +58,11 @@ class _CreateOrganizationScreenState extends ConsumerState<CreateOrganizationScr
                       ref.read(createOrganizationControllerProvider.notifier).create(name);
                     },
               child: Text(t.createOrgButton),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: busy ? null : () => context.push(RouteNames.join),
+              child: Text(t.joinHaveCode),
             ),
             if (busy) ...[
               const SizedBox(height: 24),

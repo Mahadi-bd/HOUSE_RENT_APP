@@ -17,9 +17,9 @@ class SyncCard extends ConsumerWidget {
     final r = s.report;
     String line;
     if (s.running) {
-      line = t.syncRunning;
+      line = '${t.syncRunning} (${s.stage ?? ''})';
     } else if (s.error != null) {
-      line = syncErrorText(t, s.error!);
+      line = '${syncErrorText(t, s.error!)}\n(${s.stage ?? ''})';
     } else if (r == null) {
       line = t.syncNever;
     } else if (r.offline) {
