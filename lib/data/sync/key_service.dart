@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart' show Variable;
-import 'package:crypto/crypto.dart';
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:rent_solution/core/security/key_hierarchy.dart';
 import 'package:rent_solution/core/storage/key_value_store.dart';
 import 'package:rent_solution/data/local/database.dart';
@@ -41,7 +41,7 @@ class KeyService {
 
   MemberKeyPair? _pair;
 
-  String _fingerprint(String text) => sha256.convert(utf8.encode(text)).toString();
+  String _fingerprint(String text) => crypto.sha256.convert(utf8.encode(text)).toString();
 
   /// Loads the saved key ring (call once at start).
   Future<void> loadRing() async {
