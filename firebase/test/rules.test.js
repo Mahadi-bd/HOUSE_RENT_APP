@@ -613,3 +613,22 @@ describe('Public keys and the member directory', () => {
     await assertSucceeds(batch.commit());
   });
 });
+
+describe('Roster labels', () => {
+  const dirRef = (db, uid) => doc(db, `orgs/${ORG}/directory/${uid}`);
+  const joinWith = async (label) => {
+    const db = as('newbie');
+    const batch = writeBatch(db);
+    batch.update(doc(db, `orgs/${ORG}/invites/inv1`), { status: 'accepted', acceptedBy: 'newbie' });
+    batch.set(memberRef(db, 'newbie'), { role: 'manager', status: 'active', vaultAccess: false, inviteId: 'inv1', codeHash: HASH, createdAt: serverTimestamp() });
+    batch.set(dirRef(db, 'newbie'), { role: 'manager', status: 'active', vaultAccess: false, label, updatedAt: serverTimestamp() });
+    return batch.commit();
+  };
+  it('a joining person may add a short readable label (their email) to the roster', async () => {
+    await assertSucceeds(joinWith('newbie@example.com'));
+  });
+  it('a label that is too long or not text is refused', async () => {
+    await assertFails(joinWith('x'.repeat(81)));
+    await assertFails(joinWith(12345));
+  });
+});

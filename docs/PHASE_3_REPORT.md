@@ -41,3 +41,15 @@ offline then online; a member without a key keeps that record local.
 - App: a **Sync** card on the dashboard (one automatic sync when it opens, plus a button). It does: create the organization online (owner, first time),
   publish key, fetch key bundle, hand out keys (owner/admin), send and receive records. Messages: not connected to Firebase, offline, waiting for keys, refused.
 - **Not built yet:** screens to invite or remove members (the removal logic exists but has no button), and the erase operation for hard deletes.
+
+## Step 3.2: members and invitations (written, not yet tried on two real phones)
+- **Owner/Admin:** dashboard > "Members and invitations": list of members from the server roster (email label, role, status), "Invite someone"
+  (email, role, vault access, which properties, which tenant for a tenant invitation). The result is ONE line of text (`RS1....`) to copy or send on WhatsApp.
+  It works once, only for that email address, for 6 days. "Remove" gives the member's access away and rotates every key in one commit.
+- **Invited person:** install the app, sign in with the invited email, on the first screen choose "I have an invite code", paste, Join.
+  The phone is then set up as that member (role, vault access, properties). Then press "Sync now" on the new phone (it publishes its key), on the owner's
+  phone (it hands out the keys) and again on the new phone (it receives keys and data).
+- The code carries role, scope and vault flag, but the server compares them with the real invitation, so a changed code is refused.
+- Roster labels: the member's email appears in the roster (optional field, 80 characters at most).
+- **Known limits:** no screen yet to change a member's role or properties after joining, or to cancel an unused invitation; a "tenant" invitation links to a tenant
+  record the new phone does not have yet (it arrives by sync); a Google/email account can belong to one organization on one phone.

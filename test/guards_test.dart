@@ -130,4 +130,19 @@ void main() {
       expect(go('/tenants/abc/edit', tenant), RouteNames.dashboard);
     });
   });
+
+  group('join and members routes', () {
+    test('before an organization exists, the join screen is allowed too', () {
+      expect(redirectFor(location: RouteNames.join, stage: SessionStage.needsOrganization), isNull);
+      expect(redirectFor(location: RouteNames.dashboard, stage: SessionStage.needsOrganization), RouteNames.createOrganization);
+    });
+
+    test('a ready member leaves the join screen; only members managers open the member list', () {
+      expect(redirectFor(location: RouteNames.join, stage: SessionStage.ready, access: owner), RouteNames.dashboard);
+      expect(redirectFor(location: RouteNames.members, stage: SessionStage.ready, access: owner), isNull);
+      for (final a in [manager, caretaker, tenant]) {
+        expect(redirectFor(location: RouteNames.members, stage: SessionStage.ready, access: a), RouteNames.dashboard);
+      }
+    });
+  });
 }

@@ -261,8 +261,10 @@ service cloud.firestore {
         allow get, list: if isActiveMember(orgId);
         allow create, update: if signedIn()
           && request.resource.data.keys().hasOnly(
-               ['role', 'status', 'vaultAccess', 'propertyScope', 'linkedTenantId', 'updatedAt'])
+               ['role', 'status', 'vaultAccess', 'propertyScope', 'linkedTenantId', 'label', 'updatedAt'])
           && request.resource.data.keys().hasAll(['role', 'status', 'vaultAccess', 'updatedAt'])
+          && request.resource.data.get('label', '') is string
+          && request.resource.data.get('label', '').size() <= 80
           && request.resource.data.updatedAt == request.time
           && existsAfter(memberPath(orgId, uid))
           && getAfter(memberPath(orgId, uid)).data.role == request.resource.data.role
