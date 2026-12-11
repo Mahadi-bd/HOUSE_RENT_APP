@@ -51,6 +51,15 @@ abstract final class RouteNames {
   /// Deleted Items Archive.
   static const archive = '/archive';
 
+  /// Shown when the phone must check in with the server.
+  static const lease = '/lease';
+
+  /// Make a backup.
+  static const backup = '/backup';
+
+  /// Restore a backup on a new phone.
+  static const restore = '/restore';
+
   /// Join an organization with an invite code.
   static const join = '/join';
 

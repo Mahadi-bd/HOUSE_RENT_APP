@@ -567,5 +567,85 @@
         "type": "String"
       }
     }
+  },
+  "leaseTitle": "Connect to the internet",
+  "leaseBody": "For safety, this phone must check in with the server at least every {days} days. It has been too long. Your data is safe on this phone. Connect to the internet and press the button.",
+  "leaseRemoved": "The server did not accept this phone. Your access may have been removed by the Owner. Ask the Owner if this is a mistake.",
+  "leaseClock": "The date and time on this phone look wrong. Set the correct date and time, then connect to the internet.",
+  "leaseButton": "Connect now",
+  "leaseStillOffline": "Could not check in yet. Check the internet and try again.",
+  "@leaseBody": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "backupTitle": "Backup",
+  "backupNowBtn": "Make a backup",
+  "backupNever": "No backup yet. Make one now.",
+  "backupLast": "Last backup: {date}",
+  "backupOld": "The last backup was on {date}. Make a new one.",
+  "backupPw": "Backup password (at least 8 characters)",
+  "backupPw2": "Type the password again",
+  "backupPwWarn": "If you forget this password the backup cannot be opened and nobody can recover it. Write it down and keep it safe.",
+  "backupMismatch": "The two passwords are different.",
+  "backupWeak": "The password must have at least 8 characters.",
+  "backupDone": "Backup ready: {rows} records, {files} documents. Choose where to save it.",
+  "backupWorking": "Making the backup. This can take a minute.",
+  "backupFailed": "The backup could not be made.",
+  "restoreTitle": "Restore from backup",
+  "restoreHint": "Sign in with the same account that made the backup. Then choose the backup file and type its password.",
+  "restoreChoose": "Choose backup file",
+  "restoreChosen": "File: {name}",
+  "restoreButton": "Restore",
+  "restoreDone": "Restored. Press Sync now to catch up with other phones.",
+  "restoreWrongPw": "Wrong password.",
+  "restoreCorrupt": "This file is damaged or not a complete backup.",
+  "restoreOtherAccount": "This backup belongs to another account. Sign in with the account that made it.",
+  "restoreNotEmpty": "This phone already has data. A backup can only be restored on a new, empty phone.",
+  "restoreUnsupported": "This is not a Rent Solution backup file.",
+  "restoreFromBackup": "Restore from a backup file",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupDone": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "@restoreChosen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupOpen": "Backup and restore",
+  "backupIntro": "A backup is ONE file with all your data, protected by a password. Keep it somewhere safe: Google Drive, an email to yourself, a computer. If this phone is lost, you can bring everything back on a new phone.",
+  "backupPassword": "Backup password",
+  "backupPasswordAgain": "Type the password again",
+  "backupPasswordWarn": "Write this password down. If you forget it, nobody can open the backup, not even the developer.",
+  "backupCreate": "Create backup",
+  "restoreHave": "Restore from a backup",
+  "restorePick": "Choose backup file",
+  "restoreNoFile": "No file chosen",
+  "restoreWrongPassword": "Wrong password.",
+  "restoreFailed": "This did not work. Try again.",
+  "@backupOld": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

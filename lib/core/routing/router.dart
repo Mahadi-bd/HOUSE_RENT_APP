@@ -17,6 +17,11 @@ import 'package:rent_solution/features/payments/presentation/payments_tab.dart';
 import 'package:rent_solution/features/payments/presentation/record_payment_screen.dart';
 import 'package:rent_solution/features/properties/presentation/properties_screen.dart';
 import 'package:rent_solution/features/archive/presentation/archive_screen.dart';
+import 'package:rent_solution/core/security/offline_lease.dart';
+import 'package:rent_solution/features/backup/presentation/backup_screen.dart';
+import 'package:rent_solution/features/backup/presentation/restore_screen.dart';
+import 'package:rent_solution/features/lease/application/lease_provider.dart';
+import 'package:rent_solution/features/lease/presentation/lease_screen.dart';
 import 'package:rent_solution/features/members/presentation/members_screen.dart';
 import 'package:rent_solution/features/organization/presentation/join_organization_screen.dart';
 import 'package:rent_solution/features/archive/presentation/legal_screen.dart';
@@ -43,7 +48,8 @@ class _RouterRefresh extends ChangeNotifier {
       ..listen(authStateProvider, (_, __) => notifyListeners())
       ..listen(localOrganizationProvider, (_, __) => notifyListeners())
       ..listen(memberAccessProvider, (_, __) => notifyListeners())
-      ..listen(appDatabaseProvider, (_, __) => notifyListeners());
+      ..listen(appDatabaseProvider, (_, __) => notifyListeners())
+      ..listen(leaseVerdictProvider, (_, __) => notifyListeners());
   }
 }
 
@@ -67,6 +73,10 @@ SessionStage _stageOf(Ref ref) {
   }
   if (access.isLoading) {
     return SessionStage.loading;
+  }
+  final lease = ref.read(leaseVerdictProvider).value;
+  if (access.dataOrNull != null && lease != null && lease != LeaseVerdict.ok) {
+    return SessionStage.leaseLocked;
   }
   return SessionStage.ready;
 }
@@ -94,7 +104,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: RouteNames.createOrganization,
         builder: (context, state) => const CreateOrganizationScreen(),
       ),
+      GoRoute(path: RouteNames.lease, builder: (context, state) => const LeaseScreen()),
       GoRoute(path: RouteNames.about, builder: (context, state) => const AboutScreen()),
+      GoRoute(path: RouteNames.restore, builder: (context, state) => const RestoreScreen()),
       GoRoute(path: RouteNames.join, builder: (context, state) => const JoinOrganizationScreen()),
       GoRoute(path: RouteNames.recovery, builder: (context, state) => const RecoveryScreen()),
       GoRoute(path: RouteNames.noAccess, builder: (context, state) => const NoAccessScreen()),
@@ -154,6 +166,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          GoRoute(path: RouteNames.backup, builder: (context, state) => const BackupScreen()),
           GoRoute(path: RouteNames.members, builder: (context, state) => const MembersScreen()),
           GoRoute(
             path: RouteNames.archive,

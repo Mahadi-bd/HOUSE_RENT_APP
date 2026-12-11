@@ -65,6 +65,7 @@ class SyncEngine {
     required this.me,
     required this.cursors,
     this.policy = const AllowAllSenders(),
+    this.onTenantErased,
     DateTime Function()? clock,
   }) : _clock = clock ?? (() => DateTime.now().toUtc());
 
@@ -85,6 +86,10 @@ class SyncEngine {
 
   /// Who may write what.
   final SenderPolicy policy;
+
+  /// Called when another phone erased a tenant's personal data on a legal notice, so this phone does
+  /// the same (deleting rows never travels as a normal change).
+  final Future<void> Function(String tenantId)? onTenantErased;
 
   final DateTime Function() _clock;
 
@@ -420,6 +425,13 @@ class SyncEngine {
     await (db.update(db.syncOps)..where((x) => x.id.equals(op.id))).write(
       SyncOpsCompanion(state: Value(SyncOpState.applied), appliedAt: Value(_clock())),
     );
+    if (op.entityType == 'erasure_requests' && row['erased_at'] != null && row['tenant_id'] is String) {
+      try {
+        await onTenantErased?.call(row['tenant_id']! as String);
+      } on Object {
+        // The record is applied; a failed local erase is retried by the next erasure record or purge.
+      }
+    }
     return _Outcome.applied;
   }
 }

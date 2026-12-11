@@ -111,6 +111,9 @@ bool canOpenPath(MemberAccess? access, String location) {
   if (location.startsWith(RouteNames.about)) {
     return true;
   }
+  if (location.startsWith(RouteNames.backup)) {
+    return access.can(Permission.settingsManage);
+  }
   if (location.startsWith(RouteNames.members)) {
     return access.can(Permission.membersManage);
   }
