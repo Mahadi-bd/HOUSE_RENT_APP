@@ -8,6 +8,14 @@ import 'package:rent_solution/data/repositories/repository_providers.dart';
 import 'package:rent_solution/features/payments/application/receipt_service.dart';
 import 'package:rent_solution/features/police/domain/police_form_pdf.dart';
 
+const _typeBn = {
+  'family': 'পরিবার',
+  'domesticWorker': 'কাজের লোক',
+  'driver': 'ড্রাইভার',
+  'guard': 'গার্ড',
+  'other': 'অন্যান্য',
+};
+
 /// Asks for the tenant's consent, builds the police form, logs the share, and opens the share menu.
 /// The form is in English for now (Bengali labels will follow); names are printed as saved.
 Future<void> shareTenantWithPolice(BuildContext context, WidgetRef ref, String tenantId) async {
@@ -23,12 +31,14 @@ Future<void> shareTenantWithPolice(BuildContext context, WidgetRef ref, String t
     final repo = await ref.read(policeFormRepositoryProvider.future);
     final data = await repo.prepare(tenantId);
     final fonts = await ReceiptService.loadFonts();
-    final fmt = AppFormatters('en');
+    final language = Localizations.localeOf(context).languageCode;
+    final bengali = language == 'bn' && fonts.$1 != null; // Bengali needs the font; otherwise English
+    final fmt = AppFormatters(bengali ? 'bn' : 'en');
     final bytes = await buildPoliceFormPdf(
       data,
-      PoliceFormLabels.english,
+      bengali ? PoliceFormLabels.bengali : PoliceFormLabels.english,
       formatDate: fmt.date,
-      typeLabel: (name) => name,
+      typeLabel: (name) => bengali ? _typeBn[name] ?? name : name,
       preparedOn: DateTime.now(),
       regular: fonts.$1,
       bold: fonts.$2,

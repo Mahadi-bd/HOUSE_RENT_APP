@@ -7,11 +7,14 @@ import 'package:rent_solution/core/permissions/role.dart';
 import 'package:rent_solution/core/security/key_hierarchy.dart';
 import 'package:rent_solution/core/storage/key_value_store.dart';
 import 'package:rent_solution/core/utils/async_value_x.dart';
+import 'package:rent_solution/data/local/enums.dart';
 import 'package:rent_solution/data/local/open_database.dart';
 import 'package:rent_solution/data/repositories/repository_providers.dart';
 import 'package:rent_solution/data/sync/firestore_key_transport.dart';
 import 'package:rent_solution/data/sync/firestore_relay.dart';
 import 'package:rent_solution/data/sync/key_service.dart';
+import 'package:rent_solution/data/sync/key_transport.dart';
+import 'package:rent_solution/features/lease/application/lease_provider.dart';
 import 'package:rent_solution/data/sync/sender_policy.dart';
 import 'package:rent_solution/data/sync/sync_engine.dart';
 import 'package:rent_solution/features/organization/data/organization_repository.dart';
@@ -97,7 +100,17 @@ class SyncController extends Notifier<SyncUiState> {
       }
 
       _at('member list');
-      final roster = await transport.roster();
+      final Map<String, RosterEntry> roster;
+      try {
+        roster = await transport.roster();
+      } on Object catch (e) {
+        // Only a member who is no longer active is refused the member list.
+        if (e.toString().contains('permission-denied') && access?.role != Role.owner) {
+          await leaseStore.markRefused(ctx.orgId);
+          ref.invalidate(leaseVerdictProvider);
+        }
+        rethrow;
+      }
       final policy = DirectorySenderPolicy({
         for (final e in roster.values.where((e) => e.active))
           e.uid: MemberAccess(
@@ -115,10 +128,16 @@ class SyncController extends Notifier<SyncUiState> {
         me: SyncIdentity(orgId: ctx.orgId, uid: ctx.userId, deviceId: ctx.deviceId),
         cursors: store,
         policy: policy,
+        onTenantErased: (tenantId) async => (await ref.read(archiveRepositoryProvider.future))
+            .eraseTenantPersonalData(tenantId, keepDocumentsOfType: const {DocumentType.legalNotice, DocumentType.noc}),
       );
       _at('sending and receiving records');
       final report = await engine.syncOnce();
       ref.read(dataRevisionProvider.notifier).bump();
+      if (!report.offline) {
+        await leaseStore.markOk(ctx.orgId, DateTime.now().toUtc());
+        ref.invalidate(leaseVerdictProvider);
+      }
       state = SyncUiState(report: report, lastAt: DateTime.now(), stage: _stage);
     }
   }

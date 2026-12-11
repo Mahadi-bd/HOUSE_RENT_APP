@@ -60,6 +60,33 @@ class PoliceFormLabels {
     openEnded: 'not fixed',
   );
 
+  /// Bengali labels (need the Bengali font).
+  static const bengali = PoliceFormLabels(
+    title: 'ভাড়াটিয়ার তথ্য ফর্ম',
+    owner: 'মালিক / প্রতিষ্ঠান',
+    property: 'বাড়ি ও ইউনিট',
+    tenantSection: 'ভাড়াটিয়া',
+    name: 'নাম',
+    phone: 'ফোন',
+    email: 'ইমেইল',
+    nid: 'এনআইডি নম্বর',
+    address: 'স্থায়ী ঠিকানা',
+    emergency: 'জরুরি যোগাযোগ',
+    leaseFrom: 'বসবাস শুরু',
+    leaseTo: 'পর্যন্ত',
+    household: 'বাসায় যাঁরা থাকেন',
+    type: 'কে',
+    relation: 'সম্পর্ক',
+    age: 'বয়স',
+    idNumber: 'আইডি নম্বর',
+    noMembers: 'অন্য কেউ তালিকায় নেই।',
+    consent: 'ভাড়াটিয়া এই তথ্য পুলিশের সঙ্গে শেয়ার করতে সম্মত হয়েছেন।',
+    date: 'তারিখ',
+    ownerSignature: 'মালিকের স্বাক্ষর',
+    tenantSignature: 'ভাড়াটিয়ার স্বাক্ষর',
+    openEnded: 'নির্দিষ্ট নয়',
+  );
+
   /// Title.
   final String title;
 

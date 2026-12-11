@@ -64,6 +64,16 @@ class _CreateOrganizationScreenState extends ConsumerState<CreateOrganizationScr
               onPressed: busy ? null : () => context.push(RouteNames.join),
               child: Text(t.joinHaveCode),
             ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: busy ? null : () => context.push(RouteNames.restore),
+              child: Text(t.restoreHave),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: busy ? null : () => context.push(RouteNames.restore),
+              child: Text(t.restoreFromBackup),
+            ),
             if (busy) ...[
               const SizedBox(height: 24),
               const Center(child: CircularProgressIndicator()),
