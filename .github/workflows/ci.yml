@@ -60,7 +60,15 @@ jobs:
         continue-on-error: true
 
       # Build the APK BEFORE the tests, so you get an APK even while some tests still fail.
-      - run: flutter build apk --debug
+      - name: Build debug APK (tries again if the Android tools download is flaky)
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --debug && exit 0
+            echo "Build failed (attempt $attempt). Removing a possibly broken NDK download and trying again."
+            rm -rf "$ANDROID_HOME"/ndk/*
+            sleep 15
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: rent-solution-debug-apk

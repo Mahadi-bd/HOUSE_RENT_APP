@@ -41,7 +41,15 @@ jobs:
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter gen-l10n
       - run: flutter test
-      - run: flutter build apk --release
+      - name: Build release APK (tries again if the Android tools download is flaky)
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --release && exit 0
+            echo "Build failed (attempt $attempt). Removing a possibly broken NDK download and trying again."
+            rm -rf "$ANDROID_HOME"/ndk/*
+            sleep 15
+          done
+          exit 1
       - name: Name the APK
         run: cp build/app/outputs/flutter-apk/app-release.apk "rent-solution-${GITHUB_REF_NAME}.apk"
       - uses: actions/upload-artifact@v4
