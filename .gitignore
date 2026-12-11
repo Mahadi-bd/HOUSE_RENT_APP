@@ -32,3 +32,5 @@ verification/*.log
 # NOTE: commit pubspec.lock (this is an app, not a library).
 # Downloaded language data for OCR
 assets/tessdata/*.traineddata
+# Downloaded fonts (SIL OFL)
+assets/fonts/*.ttf

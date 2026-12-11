@@ -336,4 +336,36 @@ void main() {
     expect(relay.stored, isEmpty);
     expect(await w.count('tenants', where: "sync_status = 'pending'"), 1);
   });
+
+  test('an erasure record from another phone makes this phone erase the tenant too', () async {
+    final lite = Device('l-uid', 'dev-l', relay);
+    addTearDown(lite.db.close);
+    final ring = KeyRing.generate(1, {'vault'});
+    lite.ring.merge(ring);
+    final erased = <String>[];
+    final engine = SyncEngine(
+      db: lite.db,
+      relay: relay,
+      ring: lite.ring,
+      me: const SyncIdentity(orgId: 'org', uid: 'l-uid', deviceId: 'dev-l'),
+      cursors: MemoryKeyValueStore(),
+      onTenantErased: (id) async => erased.add(id),
+    );
+    final hlc = hlcNow('dev-owner');
+    final row = {
+      'id': 'er-1', 'org_id': 'org', 'created_at': 1, 'updated_at': 1, 'created_by': 'owner-uid', 'device_id': 'dev-owner',
+      'hlc': hlc, 'tenant_id': 't-9', 'legal_record_id': 'lr-1', 'requested_by': 'owner-uid', 'erased_at': 5,
+    };
+    final box = await KeyHierarchy.encryptOp(ring, orgId: 'org', scope: 'vault', opId: 'er-op', senderUid: 'owner-uid',
+        plain: Uint8List.fromList(utf8.encode(jsonEncode({'v': 1, 't': 'erasure_requests', 'row': row}))));
+    await relay.push(RelayOp(
+      id: 'er-op', senderUid: 'owner-uid', deviceId: 'dev-owner', entityType: 'erasure_requests', entityId: 'er-1', hlc: hlc,
+      scopeType: 'vault', scopeId: 'org', keyVersion: 1, nonce: box.nonce, ciphertext: box.ciphertext,
+      createdAt: DateTime.now().toUtc(), expireAt: DateTime.now().toUtc().add(const Duration(days: 1)),
+    ));
+    final report = await engine.syncOnce();
+    expect(report.applied, 1);
+    expect(erased, ['t-9']);
+    expect(await lite.count('erasure_requests'), 1);
+  });
 }

@@ -15,13 +15,14 @@ bash tools/set_app_id.sh "$APP_ID"
 
 flutter pub add flutter_riverpod go_router drift sqlite3 path_provider path \
   flutter_secure_storage cryptography crypto firebase_core firebase_auth cloud_firestore \
-  google_sign_in local_auth intl logger pdf printing url_launcher image_picker app_links flutter_tesseract_ocr
+  google_sign_in local_auth intl logger pdf printing url_launcher image_picker app_links flutter_tesseract_ocr share_plus file_picker
 flutter pub add flutter_localizations --sdk=flutter
 flutter pub add --dev drift_dev build_runner very_good_analysis
 flutter pub add --dev integration_test --sdk=flutter
 
 mkdir -p assets/brand assets/fonts assets/tessdata
 bash tools/fetch_tessdata.sh || echo 'WARNING: language data not downloaded; OCR will not work until you run tools/fetch_tessdata.sh'
+bash tools/fetch_fonts.sh || true
 python3 tools/patch_pubspec.py
 python3 tools/patch_android.py
 

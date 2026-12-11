@@ -145,4 +145,28 @@ void main() {
       }
     });
   });
+
+  group('offline lease lock', () {
+    test('a locked phone can only see the lease screen', () {
+      for (final loc in [RouteNames.dashboard, RouteNames.members, RouteNames.signIn]) {
+        expect(redirectFor(location: loc, stage: SessionStage.leaseLocked, access: manager), RouteNames.lease, reason: loc);
+      }
+      expect(redirectFor(location: RouteNames.lease, stage: SessionStage.leaseLocked, access: manager), isNull);
+    });
+
+    test('once unlocked, the lease screen leads back to the dashboard', () {
+      expect(redirectFor(location: RouteNames.lease, stage: SessionStage.ready, access: manager), RouteNames.dashboard);
+    });
+  });
+
+  group('backup routes', () {
+    test('restore is open on a new phone; backup needs settings permission', () {
+      expect(redirectFor(location: RouteNames.restore, stage: SessionStage.needsOrganization), isNull);
+      expect(redirectFor(location: RouteNames.restore, stage: SessionStage.ready, access: owner), RouteNames.dashboard);
+      expect(redirectFor(location: RouteNames.backup, stage: SessionStage.ready, access: owner), isNull);
+      for (final a in [manager, caretaker, tenant]) {
+        expect(redirectFor(location: RouteNames.backup, stage: SessionStage.ready, access: a), RouteNames.dashboard);
+      }
+    });
+  });
 }

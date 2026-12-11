@@ -53,3 +53,16 @@ offline then online; a member without a key keeps that record local.
 - Roster labels: the member's email appears in the roster (optional field, 80 characters at most).
 - **Known limits:** no screen yet to change a member's role or properties after joining, or to cancel an unused invitation; a "tenant" invitation links to a tenant
   record the new phone does not have yet (it arrives by sync); a Google/email account can belong to one organization on one phone.
+
+## Step 3.3: backup and restore (written; not yet tried on a real phone)
+- **Dashboard card "Backup and restore"** (Owner/Admin) shows the last backup date and turns red after 14 days. "Create backup" asks for a password (8+ characters,
+  typed twice), makes ONE file (`rent-solution-backup-DATE.rsbk`) and opens the share menu so it can be saved to Google Drive, emailed, or sent to a computer.
+- The file holds all records, the encrypted documents, and the keys (key ring, vault key, device key). It is encrypted with AES-256-GCM using a key made from the
+  password (PBKDF2-SHA256, 210,000 rounds). The password is not stored anywhere: **forgotten password = unreadable backup.**
+- **New phone:** install, sign in with the SAME account, first screen > "Restore from a backup", choose the file, type the password. Everything is checked before
+  anything is written (wrong password, damaged or cut-off file, other account, a phone that already has data are all refused and leave the phone untouched).
+  Unsent changes stay marked pending and are sent after the first sync.
+- Tests: restore into an empty phone (counts, keys, document opens, audit chain valid, foreign keys valid), no readable data inside the file, wrong password,
+  changed file, cut-off and junk files, other account, non-empty phone, weak password.
+- Limits: the backup is made by hand (no automatic upload; no cloud storage on the free plan); records of other members that this phone cannot read
+  (other scopes) are not in it, so the Owner's phone should be the main backup.

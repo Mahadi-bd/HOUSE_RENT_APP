@@ -23,6 +23,8 @@ after `flutter pub get` (needs Flutter and internet; BLOCKED where this was writ
 | image_picker | Camera or gallery for the logo and tenant documents | Approved by the Owner (Flutter-team package, BSD-3) |
 | app_links | Receives the email-confirmation link inside the app | Approved by the Owner. From pub.dev: version 7.0.0, Apache-2.0, 160/160 points, 1.2M downloads; open-issue count not checked |
 | flutter_tesseract_ocr | On-phone OCR for NID cards and payment screenshots (Tesseract, Apache-2.0 engine) | Chosen by the developer (Owner delegated). pub.dev snapshot seen: 0.4.30, BSD-3, unverified publisher; maintenance, iOS support and Bengali accuracy NOT verified. It is behind the `OcrEngine` interface so it can be replaced. |
+| share_plus | Share menu for the backup file (save to Drive, email...) | Chosen by the developer (Owner delegated). Flutter Community package, BSD-3, very widely used. |
+| file_picker | Choose the backup file when restoring | Chosen by the developer (Owner delegated). MIT, very widely used. |
 | very_good_analysis (dev) | Lint rules | Master Prompt coding standards |
 | integration_test (dev, Flutter SDK) | Real-device tests | Flutter SDK package |
 

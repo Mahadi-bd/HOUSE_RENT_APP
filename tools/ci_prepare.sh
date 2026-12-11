@@ -20,6 +20,7 @@ for stray in lib/features/household/presentation/add_household_screen.dart test/
 done
 
 bash tools/set_app_id.sh "$APP_ID"
+bash tools/fetch_fonts.sh || true
 python3 tools/patch_pubspec.py
 python3 tools/patch_android.py
 
