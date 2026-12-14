@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rent_solution/core/localization/generated/app_localizations.dart';
@@ -32,8 +32,8 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
   }
 
   Future<void> _pick() async {
-    final result = await FilePicker.platform.pickFiles();
-    _path.value = result?.files.single.path;
+    final picked = await openFile(); // any file: the backup has its own extension
+    _path.value = picked?.path;
   }
 
   Future<void> _restore() async {
