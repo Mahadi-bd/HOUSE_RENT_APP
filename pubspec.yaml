@@ -35,7 +35,7 @@ dependencies:
   image_picker: any
   app_links: any
   share_plus: any
-  file_picker: any
+  file_selector: any
   flutter_tesseract_ocr: any
 
 dev_dependencies:

@@ -15,7 +15,7 @@ bash tools/set_app_id.sh "$APP_ID"
 
 flutter pub add flutter_riverpod go_router drift sqlite3 path_provider path \
   flutter_secure_storage cryptography crypto firebase_core firebase_auth cloud_firestore \
-  google_sign_in local_auth intl logger pdf printing url_launcher image_picker app_links flutter_tesseract_ocr share_plus file_picker
+  google_sign_in local_auth intl logger pdf printing url_launcher image_picker app_links flutter_tesseract_ocr share_plus file_selector
 flutter pub add flutter_localizations --sdk=flutter
 flutter pub add --dev drift_dev build_runner very_good_analysis
 flutter pub add --dev integration_test --sdk=flutter
